@@ -1,17 +1,15 @@
-#  Competitive Programming Problem Design  
+# Competitive Programming Problem Design
 ### XOR-Basis of Cyclic Shifts (Turing Assessment)
 
 ---
 
-##  Overview
+## Overview
 
 This repository contains an original, high-difficulty competitive programming problem designed to test **advanced algorithmic thinking, algebraic insight, and performance-oriented C++ implementation**.
 
 The core challenge transforms a seemingly combinatorial XOR problem into an **algebraic problem over polynomial rings**, specifically:
 
-\[
-GF(2)[x] / (x^n - 1)
-\]
+$$GF(2)[x] / (x^n - 1)$$
 
 It evaluates the ability to:
 - Recognize hidden mathematical structure in bitwise operations
@@ -20,49 +18,44 @@ It evaluates the ability to:
 
 ---
 
-##  Problem Insight
+## Problem Insight
 
-Given all cyclic shifts of a binary string \( S \), we need to count the number of subsets whose XOR equals a target string \( T \).
+Given all cyclic shifts of a binary string $S$, we need to count the number of subsets whose XOR equals a target string $T$.
 
-###  Key Transformation
+### Key Transformation
 
-- Each cyclic shift → vector in a vector space over \( GF(2) \)  
-- XOR operation → vector addition  
-- Set of all XOR combinations → **linear span / ideal**
+- Each cyclic shift $\rightarrow$ vector in a vector space over $GF(2)$
+- XOR operation $\rightarrow$ vector addition
+- Set of all XOR combinations $\rightarrow$ **linear span / ideal**
 
 👉 The problem reduces to:
-
-> Counting the number of solutions to a linear system over \( GF(2) \)
+> Counting the number of solutions to a linear system over $GF(2)$
 
 ---
 
-##  Algebraic Reduction
+## Algebraic Reduction
 
 Represent strings as polynomials:
 
-- \( S \rightarrow P_S(x) \)
-- \( T \rightarrow P_T(x) \)
+- $S \rightarrow P_S(x)$
+- $T \rightarrow P_T(x)$
 
-Cyclic shifts correspond to multiplication by \( x^k \mod (x^n - 1) \)
+Cyclic shifts correspond to multiplication by $x^k \pmod{x^n - 1}$
 
 ### Core Result:
 
-\[
-G(x) = \gcd(P_S(x), x^n - 1)
-\]
+$$G(x) = \gcd(P_S(x), x^n - 1)$$
 
-- \( T \) is reachable **iff** \( G(x) \mid P_T(x) \)
+- $T$ is reachable **iff** $G(x) \mid P_T(x)$
 - Number of valid subsets:
 
-\[
-2^{\text{nullity}} = 2^{\deg(G(x))}
-\]
+$$2^{\text{nullity}} = 2^{\deg(G(x))}$$
 
 ---
 
 ## ⚙️ Implementation Details
 
-###  High-Performance GCD
+### High-Performance GCD
 
 - Uses `std::bitset<100005>` for polynomial operations
 - Implements Euclidean algorithm via:
@@ -71,9 +64,7 @@ G(x) = \gcd(P_S(x), x^n - 1)
 
 ### ⏱ Complexity
 
-\[
-O(n^2 / 64)
-\]
+$$O(n^2 / 64)$$
 
 Despite theoretical bounds, performance is optimized due to:
 - SIMD-level bit operations (XOR, shift)
@@ -82,42 +73,32 @@ Despite theoretical bounds, performance is optimized due to:
 
 ---
 
-##  Test Case Design
+## Test Case Design
 
 The repository includes:
 - Edge cases (periodic strings, all zeros/ones)
-- Adversarial cases (maximum constraints \( n = 10^5 \))
+- Adversarial cases (maximum constraints $n = 10^5$)
 - Random large inputs to validate performance
 
 ---
 
-##  LLM Benchmarking (Key Highlight)
+## LLM Benchmarking (Key Highlight)
 
 This problem is intentionally designed to **break modern LLMs** by exploiting common weaknesses:
 
 ### ❌ 1. Algorithmic Reduction Failure
-- LLMs default to XOR Basis / Gaussian Elimination  
-- Fail to detect **circulant matrix → polynomial structure**
-
----
+- LLMs default to XOR Basis / Gaussian Elimination
+- Fail to detect **circulant matrix $\rightarrow$ polynomial structure**
 
 ### ❌ 2. Memory Explosion
-- Naively store all cyclic shifts  
+- Naively store all cyclic shifts
 - Leads to:
-
-\[
-O(n^2) \text{ memory } \approx 10^{10} \text{ scale}
-\]
-
+$$O(n^2) \text{ memory } \approx 10^{10} \text{ scale}$$
 → **Memory Limit Exceeded**
 
----
-
 ### ❌ 3. Mathematical Precision Errors
-- Incorrect nullity computation  
-- Off-by-one mistakes in:
-  - rank
-  - polynomial degree  
+- Incorrect nullity computation
+- Off-by-one mistakes in rank or polynomial degree
 - Leads to wrong answers
 
 ---
